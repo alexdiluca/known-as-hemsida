@@ -1,12 +1,23 @@
+/* ==========================================================
+   FÄRGER – samlade här. Ändra endast värdena nedan.
+   Palett: benvit (dominerar), bläckblå (text/mörka ytor), bordeaux (accent, sparsamt).
+   ========================================================== */
 :root {
-  --marin: #22303d;
-  --burgundy: #5b1f2e;
-  --kram: #efe7d8;
-  --bakgrund: #fbfaf7;
-  --text: #1c1c1c;
-  --dampad: #6b6b6b;
-  --linje: #e3dfd6;
-  --serif: "Iowan Old Style", "Palatino", Georgia, serif;
+  --benvit: #F2EDE3;   /* primär: stora ytor och bakgrunder (60 %) */
+  --bläckblå: #151F30; /* sekundär: ordmärke, text, mörka ytor (30 %) */
+  --bordeaux: #702B3C; /* accent: knappar, markeringar, små detaljer (10 %) */
+
+  /* Härledda toner (ska inte väljas separat) */
+  --bakgrund: var(--benvit);
+  --text: var(--bläckblå);
+  --marin: var(--bläckblå);
+  --burgundy: var(--bordeaux);
+  --kram: var(--benvit);
+  --dampad: color-mix(in srgb, var(--bläckblå) 70%, var(--benvit));
+  --linje: color-mix(in srgb, var(--bläckblå) 14%, var(--benvit));
+
+  /* Typsnitt */
+  --serif: "Baskervville", Georgia, serif;
   --sans: -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -32,23 +43,26 @@ h1, h2, .logo {
   position: sticky; top: 0; z-index: 10;
   display: flex; justify-content: space-between; align-items: center;
   padding: 1.25rem 5vw;
-  background: rgba(251, 250, 247, 0.92);
+  background: color-mix(in srgb, var(--benvit) 92%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--linje);
 }
-.logo { font-size: 1.35rem; color: var(--marin); text-decoration: none; }
+.logo {
+  font-size: 1.35rem; color: var(--bläckblå); text-decoration: none;
+  text-transform: uppercase; letter-spacing: 0.14em;
+}
 nav a {
   margin-left: 2rem; font-size: 0.8rem; text-transform: uppercase;
   letter-spacing: 0.12em; color: var(--text); text-decoration: none;
 }
-nav a:hover { color: var(--burgundy); }
+nav a:hover { color: var(--bordeaux); }
 
 /* Hero */
 .hero { text-align: center; padding: 6rem 5vw 4rem; }
 .overrubrik, .etikett {
   font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--dampad);
 }
-.hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); color: var(--marin); margin: 0.5rem 0; }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); color: var(--bläckblå); margin: 0.5rem 0; }
 .hero-text { color: var(--dampad); margin-bottom: 3rem; }
 .hero img { margin: 0 auto; width: min(1100px, 100%); }
 .bildnot { font-size: 0.75rem; color: var(--dampad); margin-top: 1rem; }
@@ -64,7 +78,7 @@ nav a:hover { color: var(--burgundy); }
   padding: 5rem 5vw; border-top: 1px solid var(--linje);
 }
 .produkt-bild { background: #fff; padding: 2rem; }
-.produkt-info h2 { font-size: 2.25rem; color: var(--marin); }
+.produkt-info h2 { font-size: 2.25rem; color: var(--bläckblå); }
 .pris { margin: 0.25rem 0 1.5rem; color: var(--dampad); }
 .produkt-info > p { max-width: 34rem; }
 .produkt-info .etikett { margin: 2rem 0 0.75rem; display: block; }
@@ -74,28 +88,28 @@ nav a:hover { color: var(--burgundy); }
   width: 3.25rem; height: 3.25rem; background: transparent; cursor: pointer;
   border: 1px solid var(--linje); font: inherit; color: var(--text);
 }
-.storlekar button:hover { border-color: var(--marin); }
-.storlekar button.vald { background: var(--marin); color: #fff; border-color: var(--marin); }
+.storlekar button:hover { border-color: var(--bläckblå); }
+.storlekar button.vald { background: var(--bläckblå); color: var(--benvit); border-color: var(--bläckblå); }
 
 .intresse .rad { display: flex; gap: 0.5rem; }
 .intresse input {
-  flex: 1; padding: 0.9rem 1rem; font: inherit;
-  border: 1px solid var(--linje); background: #fff;
+  flex: 1; padding: 0.9rem 1rem; font: inherit; color: var(--text);
+  border: 1px solid var(--linje); background: var(--benvit);
 }
 .intresse button {
   padding: 0 1.5rem; font: inherit; font-size: 0.8rem; text-transform: uppercase;
-  letter-spacing: 0.12em; background: var(--marin); color: #fff; border: 0; cursor: pointer;
+  letter-spacing: 0.12em; background: var(--bläckblå); color: var(--benvit); border: 0; cursor: pointer;
 }
-.intresse button:hover { background: var(--burgundy); }
+.intresse button:hover { background: var(--bordeaux); }
 .liten { font-size: 0.8rem; color: var(--dampad); margin-top: 0.75rem; }
 
 /* Detaljer */
-.detaljer { padding: 5rem 5vw; background: var(--kram); }
-.detaljer h2, .om h2 { font-size: 2rem; color: var(--marin); margin-bottom: 2rem; }
+.detaljer { padding: 5rem 5vw; background: var(--benvit); }
+.detaljer h2, .om h2 { font-size: 2rem; color: var(--bläckblå); margin-bottom: 2rem; }
 .detaljer img { max-width: 1000px; margin: 0 auto 3rem; mix-blend-mode: multiply; }
 .detaljer dl {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
-  border-top: 1px solid rgba(0,0,0,0.12); padding-top: 2rem;
+  border-top: 1px solid var(--linje); padding-top: 2rem;
 }
 .detaljer dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem; }
 .detaljer dd { color: var(--dampad); font-size: 0.95rem; }
@@ -104,10 +118,10 @@ nav a:hover { color: var(--burgundy); }
 .om { padding: 6rem 5vw; max-width: 46rem; margin: 0 auto; text-align: center; }
 .om p { font-family: var(--serif); font-size: 1.3rem; line-height: 1.7; }
 
-/* Sidfot */
-.fot { background: var(--marin); color: var(--kram); padding: 4rem 5vw; text-align: center; }
-.fot .logo { color: var(--kram); margin-bottom: 1rem; }
-.fot .liten { color: rgba(239, 231, 216, 0.65); }
+/* Sidfot (mörk yta: bläckblått dominerar, benvit text) */
+.fot { background: var(--bläckblå); color: var(--benvit); padding: 4rem 5vw; text-align: center; }
+.fot .logo { color: var(--benvit); margin-bottom: 1rem; }
+.fot .liten { color: color-mix(in srgb, var(--benvit) 65%, transparent); }
 
 /* Mobil */
 @media (max-width: 800px) {
