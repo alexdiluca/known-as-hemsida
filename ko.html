@@ -20,40 +20,31 @@
     </nav>
   </header>
 
-  <main>
-    <section class="kopsida">
-      <figure class="kopsida-bild">
-        <img src="bilder/sko-yttersida.png" alt="Skon från yttersidan, med Outlaw skrivet på sulan">
-        <figcaption class="liten">Illustration. Den färdiga produkten kan skilja sig.</figcaption>
-      </figure>
+  <!-- Hela sidan ryms på en skärm: skon först, sedan kort text och anmälan. -->
+  <main class="kopsida">
+    <figure class="kopsida-bild">
+      <img src="bilder/sko-bada-sidor.png" alt="Skon från båda sidor: yttersidan med Outlaw på sulan överst, innersidan under">
+      <figcaption>Illustration. Den färdiga produkten kan skilja sig.</figcaption>
+    </figure>
 
-      <div class="produkt-info">
-        <h1 data-falt="namn"></h1>
-        <p class="pris" data-falt="pris"></p>
-        <p data-falt="beskrivning"></p>
+    <div class="produkt-info">
+      <h1 data-falt="namn"></h1>
+      <p class="pris" data-falt="pris"></p>
+      <p class="beskrivning" data-falt="beskrivning"></p>
 
-        <!-- Anmälan till kön. Sparas inte ännu – kopplas till en e-posttjänst senare (js/main.js). -->
-        <form class="ko" id="ko" novalidate>
-          <h2 class="ko-rubrik">Ställ dig i kön</h2>
-          <p>Lämna din e-postadress så hör vi av oss när skon släpps.</p>
+      <!-- Anmälan till kön. Sparas inte ännu – kopplas till en e-posttjänst senare (js/main.js). -->
+      <form class="ko" id="ko" novalidate>
+        <label for="epost" class="etikett">E-post</label>
+        <input type="email" id="epost" name="epost" autocomplete="email" placeholder="namn@exempel.se" required>
 
-          <label for="epost" class="etikett">E-post</label>
-          <input type="email" id="epost" name="epost" autocomplete="email" placeholder="namn@exempel.se" required>
+        <p class="etikett">Önskad storlek (EU), valfritt</p>
+        <div class="storlekar" id="storlekar"></div>
 
-          <p class="etikett">Önskad storlek (EU), valfritt</p>
-          <div class="storlekar" id="storlekar"></div>
-
-          <button type="submit" class="knapp">Ställ mig i kön</button>
-          <p class="liten" id="ko-svar" role="status"></p>
-          <p class="liten">Vi använder din e-postadress bara för att meddela dig om släppet.</p>
-        </form>
-      </div>
-    </section>
-
-    <section id="detaljer" class="detaljer">
-      <h2>Detaljer</h2>
-      <dl id="detaljlista"></dl>
-    </section>
+        <button type="submit" class="knapp">Ställ mig i kön</button>
+        <p class="liten" id="ko-svar" role="status"></p>
+        <p class="liten">Vi hör av oss när skon släpps. Din e-postadress används bara till det.</p>
+      </form>
+    </div>
   </main>
 
   <footer id="kontakt" class="fot">

@@ -28,11 +28,13 @@ PRODUKT.storlekar.forEach((s) => {
   storlekar.appendChild(knapp);
 });
 
-// Detaljer
+// Detaljer (visas bara om sidan har en detaljlista; kösidan har det inte just nu)
 const lista = document.getElementById("detaljlista");
-PRODUKT.detaljer.forEach(({ rubrik, text }) => {
-  lista.insertAdjacentHTML("beforeend", `<div><dt>${rubrik}</dt><dd>${text}</dd></div>`);
-});
+if (lista) {
+  PRODUKT.detaljer.forEach(({ rubrik, text }) => {
+    lista.insertAdjacentHTML("beforeend", `<div><dt>${rubrik}</dt><dd>${text}</dd></div>`);
+  });
+}
 
 // Kön – anmälan sparas inte ännu, kopplas till en e-posttjänst senare.
 // Då skickas { epost, storlek } dit i stället för att bara visa ett tack.

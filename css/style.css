@@ -147,18 +147,26 @@ h1, h2, .logo {
 .meny-statisk .meny-grupp:last-child { justify-self: end; } /* ordmärket exakt i mitten, som på startsidan */
 .meny-statisk .logo { color: var(--bläckblå); }
 .meny-statisk .logo:hover { text-decoration: none; }
+/* Allt ryms på en skärm: sidhuvudet (84px) + kösidan = skärmhöjden.
+   Skon (båda sidorna, yttersidan överst) tar störst plats; texten bredvid. */
 .kopsida {
-  display: grid; justify-items: center; gap: 3.5rem;
-  max-width: 76rem; margin: 0 auto; padding: 3rem 5vw 6rem;
+  --sidhuvud: 85px;
+  height: calc(100vh - var(--sidhuvud)); height: calc(100svh - var(--sidhuvud));
+  min-height: 34rem;
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 25rem);
+  align-items: center; gap: clamp(2rem, 5vw, 6rem);
+  max-width: 80rem; margin: 0 auto; padding: 2rem 5vw;
 }
-/* Yttersidan överst, centrerad */
-.kopsida-bild { width: min(100%, 780px); margin: 0; }
-.kopsida-bild img { width: 100%; filter: drop-shadow(0 20px 24px rgb(21 31 48 / 0.12)); }
-.kopsida-bild figcaption { text-align: center; font-size: 0.7rem; }
-.produkt-info { width: 100%; max-width: 34rem; }
-.produkt-info h1 { font-size: 2.5rem; line-height: 1.2; color: var(--bläckblå); }
-.ko { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--linje); }
-.ko-rubrik { font-size: 1.5rem; color: var(--bläckblå); margin-bottom: 0.5rem; }
+.kopsida-bild { margin: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.kopsida-bild img {
+  width: 100%; height: auto; max-height: calc(100% - 1.5rem); object-fit: contain;
+  filter: drop-shadow(0 20px 24px rgb(21 31 48 / 0.12));
+}
+.kopsida-bild figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.7rem; color: var(--dampad); }
+.produkt-info { width: 100%; }
+.produkt-info h1 { font-size: 2.25rem; line-height: 1.15; color: var(--bläckblå); }
+.produkt-info .beskrivning { font-size: 0.95rem; }
+.ko { margin-top: 1.5rem; padding-top: 0.25rem; border-top: 1px solid var(--linje); }
 .ko input[type="email"] {
   width: 100%; min-height: 48px; padding: 0 1rem;
   font: inherit; color: var(--text); background: transparent;
@@ -168,19 +176,19 @@ h1, h2, .logo {
 .knapp { border: 0; cursor: pointer; font-family: inherit; }
 .knapp {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 0 2.25rem; margin-top: 2.5rem;
+  min-height: 48px; padding: 0 2.25rem; margin-top: 1.5rem;
   background: var(--bordeaux); color: var(--benvit); text-decoration: none;
   font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em;
   transition: background-color 0.2s;
 }
 .knapp:hover, .knapp:focus-visible { background: color-mix(in srgb, var(--bordeaux) 82%, var(--bläckblå)); }
-.pris { margin: 0.25rem 0 1.5rem; color: var(--dampad); }
+.pris { margin: 0.25rem 0 1rem; color: var(--dampad); }
 .produkt-info > p { max-width: 34rem; }
-.produkt-info .etikett { margin: 2rem 0 0.75rem; display: block; }
+.produkt-info .etikett { margin: 1.25rem 0 0.5rem; display: block; }
 
-.storlekar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.storlekar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.35rem; }
 .storlekar button {
-  width: 3.25rem; height: 3.25rem; background: transparent; cursor: pointer;
+  height: 2.6rem; background: transparent; cursor: pointer;
   border: 1px solid var(--linje); font: inherit; color: var(--text);
 }
 .storlekar button:hover { border-color: var(--bläckblå); }
@@ -212,9 +220,26 @@ h1, h2, .logo {
   .ordmarke { font-size: 15vw; }
   .sko-bild { width: 92vw; }
   .detaljer dl { grid-template-columns: 1fr 1fr; }
-  .kopsida { gap: 2rem; padding-top: 2rem; }
   .knapp { display: flex; width: 100%; }
   .meny-statisk .meny-grupp { gap: 1rem; }
+  /* Kösidan i mobil: skon överst, texten under, allt på en skärm */
+  .meny-statisk { height: 60px; }
+  .kopsida {
+    --sidhuvud: 61px; min-height: 0;
+    grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1rem; padding: 1rem 5vw 1.25rem;
+  }
+  .kopsida-bild img { max-height: calc(100% - 1.25rem); }
+  .kopsida-bild figcaption { margin-top: 0.4rem; font-size: 0.65rem; }
+  .produkt-info h1 { font-size: 1.6rem; }
+  .pris { margin: 0 0 0.5rem; font-size: 0.9rem; }
+  .produkt-info .beskrivning { font-size: 0.85rem; line-height: 1.5; }
+  .ko { margin-top: 0.75rem; }
+  .produkt-info .etikett { margin: 0.75rem 0 0.35rem; font-size: 0.68rem; }
+  .ko input[type="email"] { min-height: 44px; }
+  .storlekar button { height: 2.4rem; }
+  .knapp { margin-top: 0.85rem; }
+  .liten { margin-top: 0.4rem; font-size: 0.72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .meny, .kop, .kop.synlig { transition-duration: 0.01s; }
