@@ -6,11 +6,12 @@
 
 (() => {
   const ordmarke = document.getElementById("ordmarke");
-  const sko = document.getElementById("sko");
+  const sko = document.getElementById("sko");          // skon + skriften, rör sig tillsammans
+  const skoBild = document.getElementById("sko-bild");
   const figur = sko?.closest(".sko");
   const meny = document.getElementById("meny");
   const kop = document.getElementById("kop");
-  if (!ordmarke || !sko) return;
+  if (!ordmarke || !sko || !skoBild) return;
 
   const css = getComputedStyle(document.documentElement);
   const hex = (namn) => {
@@ -66,6 +67,52 @@
     kop.style.top = `${Math.round(y)}px`;
   };
 
+  // ---- Skriften på sulan ----
+  // När ordmärket har lagt sig på väggen dröjer det ett ögonblick, sedan skrivs
+  // "Outlaw" fram bokstav för bokstav, som med en osynlig tuschpenna.
+  // outlaw-tid.png säger när varje punkt nås (svart först, vitt sist); filtret
+  // nedan visar allt som pennan hunnit till vid tiden t (0–1).
+  const matris = document.getElementById("penna-matris");
+  const VÄNTA_MS = 650;      // paus efter att ordmärket landat
+  const SKRIV_MS = 2600;     // hela namnet, inklusive små pennlyft
+  const SPETS = 28;          // pennspetsens mjukhet (högre = skarpare kant)
+  const lugn = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const sättSkrift = (t) => {
+    if (!matris) return;
+    const a = (SPETS * t).toFixed(3);
+    const rad = `-${SPETS} 0 0 0 ${a}`;
+    matris.setAttribute("values", `${rad}  ${rad}  ${rad}  0 0 0 0 1`);
+  };
+  const SLUT = 1 + 2 / SPETS; // så att även det sista strecket blir helt synligt
+
+  let skrift = "tom";  // tom → väntar → skriver → klar
+  let timer = 0, start = 0;
+  const skrivSteg = (nu) => {
+    if (skrift !== "skriver") return;
+    const f = Math.min(1, (nu - start) / SKRIV_MS);
+    // lugn start, sedan jämn takt – handen sätter an och skriver
+    const t = f < 0.08 ? (f * f) / 0.16 : f - 0.04;
+    sättSkrift(Math.min(SLUT, (t / 0.96) * SLUT));
+    if (f < 1) requestAnimationFrame(skrivSteg);
+    else skrift = "klar";
+  };
+  const börjaSkriva = () => {
+    if (lugn.matches) { sättSkrift(SLUT); skrift = "klar"; return; }
+    skrift = "väntar";
+    timer = setTimeout(() => {
+      skrift = "skriver";
+      start = performance.now();
+      requestAnimationFrame(skrivSteg);
+    }, VÄNTA_MS);
+  };
+  const suddaSkrift = () => {
+    clearTimeout(timer);
+    skrift = "tom";
+    sättSkrift(0);
+  };
+  suddaSkrift();
+
   let föregåendeY = window.scrollY;
 
   const rita = () => {
@@ -92,6 +139,12 @@
       kop.classList.toggle("synlig", p > 0.98);
     }
 
+    // Skriften: börjar när ordmärket har landat. Tillbaka högst upp suddas den,
+    // så att den skrivs igen nästa gång.
+    if (p > 0.98 && skrift === "tom") börjaSkriva();
+    else if (p < 0.3 && skrift === "väntar") suddaSkrift();
+    else if (p < 0.02 && skrift !== "tom") suddaSkrift();
+
     // Menyn: bort när man scrollar ner, tillbaka när man scrollar upp eller är högst upp.
     if (meny) {
       if (y <= 4) meny.classList.remove("dold");
@@ -107,5 +160,5 @@
   window.addEventListener("scroll", () => requestAnimationFrame(rita), { passive: true });
   window.addEventListener("resize", () => { mät(); rita(); });
   document.fonts?.ready.then(() => { mät(); rita(); });
-  sko.complete ? mät() : sko.addEventListener("load", () => { mät(); rita(); });
+  skoBild.complete ? mät() : skoBild.addEventListener("load", () => { mät(); rita(); });
 })();
