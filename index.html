@@ -25,20 +25,10 @@
         <h1 class="ordmarke" id="ordmarke">Known as</h1>
         <figure class="sko">
           <div class="sko-bild" id="sko">
-            <img src="bilder/sko-utan-text.png" alt="Skon sedd från båda sidor, med Outlaw skrivet på sulan" id="sko-bild">
+            <img src="bilder/sko-yttersida-utan-text.png" alt="Skon från yttersidan, med Outlaw skrivet på sulan" id="sko-bild">
             <!-- "Outlaw" skrivs fram på sulan när ordmärket har lagt sig (js/scen.js).
-                 outlaw-tid.png anger i gråskala när varje pixel ska skrivas: svart först, vitt sist. -->
-            <svg class="skrift" viewBox="0 0 1108 878" aria-hidden="true">
-              <defs>
-                <filter id="penna" x="96" y="765" width="246" height="65" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                  <feColorMatrix id="penna-matris" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0 1"/>
-                </filter>
-                <mask id="skriven" maskUnits="userSpaceOnUse" x="96" y="765" width="246" height="65">
-                  <image href="bilder/outlaw-tid.png" x="96" y="765" width="246" height="65" filter="url(#penna)"/>
-                </mask>
-              </defs>
-              <image href="bilder/outlaw-black.png" x="96" y="765" width="246" height="65" mask="url(#skriven)"/>
-            </svg>
+                 outlaw-skrift.png innehåller 60 bilder av skrivandet, från första streck till färdigt namn. -->
+            <div class="skrift" id="skrift" aria-hidden="true"></div>
           </div>
         </figure>
         <!-- Köknappen visas när ordmärket har lagt sig på väggen och leder till anmälan (ko.html). -->

@@ -68,23 +68,25 @@
   };
 
   // ---- Skriften på sulan ----
-  // När ordmärket har lagt sig på väggen dröjer det ett ögonblick, sedan skrivs
-  // "Outlaw" fram bokstav för bokstav, som med en osynlig tuschpenna.
-  // outlaw-tid.png säger när varje punkt nås (svart först, vitt sist); filtret
-  // nedan visar allt som pennan hunnit till vid tiden t (0–1).
-  const matris = document.getElementById("penna-matris");
-  const VÄNTA_MS = 650;      // paus efter att ordmärket landat
-  const SKRIV_MS = 2600;     // hela namnet, inklusive små pennlyft
-  const SPETS = 28;          // pennspetsens mjukhet (högre = skarpare kant)
+  // Så fort ordmärket har lagt sig på väggen skrivs "Outlaw" fram bokstav för
+  // bokstav, som med en osynlig tuschpenna. outlaw-skrift.png är ett ark med
+  // 60 bilder (10 × 6) av skrivandet; vi bläddrar fram rätt bild.
+  const skriftYta = document.getElementById("skrift");
+  const BILDER = 60, KOLUMNER = 10, RADER = 6;
+  const VÄNTA_MS = 0;        // paus efter att ordmärket landat
+  const SKRIV_MS = 2400;     // hela namnet, inklusive små pennlyft
   const lugn = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const sättSkrift = (t) => {
-    if (!matris) return;
-    const a = (SPETS * t).toFixed(3);
-    const rad = `-${SPETS} 0 0 0 ${a}`;
-    matris.setAttribute("values", `${rad}  ${rad}  ${rad}  0 0 0 0 1`);
+  const SLUT = 1;
+  const sättSkrift = (t) => {   // t: 0 = tom sula, 1 = färdigt namn
+    if (!skriftYta) return;
+    const bild = Math.round(t * BILDER) - 1;
+    if (bild < 0) { skriftYta.style.visibility = "hidden"; return; }
+    const k = bild % KOLUMNER, r = Math.floor(bild / KOLUMNER);
+    skriftYta.style.visibility = "visible";
+    skriftYta.style.backgroundPosition =
+      `${(k / (KOLUMNER - 1)) * 100}% ${(r / (RADER - 1)) * 100}%`;
   };
-  const SLUT = 1 + 2 / SPETS; // så att även det sista strecket blir helt synligt
 
   let skrift = "tom";  // tom → väntar → skriver → klar
   let timer = 0, start = 0;
@@ -139,9 +141,9 @@
       kop.classList.toggle("synlig", p > 0.98);
     }
 
-    // Skriften: börjar när ordmärket har landat. Tillbaka högst upp suddas den,
+    // Skriften: börjar direkt när ordmärket landar. Tillbaka högst upp suddas den,
     // så att den skrivs igen nästa gång.
-    if (p > 0.98 && skrift === "tom") börjaSkriva();
+    if (p > 0.95 && skrift === "tom") börjaSkriva();
     else if (p < 0.3 && skrift === "väntar") suddaSkrift();
     else if (p < 0.02 && skrift !== "tom") suddaSkrift();
 
