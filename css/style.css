@@ -1,0 +1,119 @@
+:root {
+  --marin: #22303d;
+  --burgundy: #5b1f2e;
+  --kram: #efe7d8;
+  --bakgrund: #fbfaf7;
+  --text: #1c1c1c;
+  --dampad: #6b6b6b;
+  --linje: #e3dfd6;
+  --serif: "Iowan Old Style", "Palatino", Georgia, serif;
+  --sans: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bakgrund);
+  line-height: 1.6;
+}
+
+img { display: block; max-width: 100%; }
+
+h1, h2, .logo {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Sidhuvud */
+.topp {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 5vw;
+  background: rgba(251, 250, 247, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linje);
+}
+.logo { font-size: 1.35rem; color: var(--marin); text-decoration: none; }
+nav a {
+  margin-left: 2rem; font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--text); text-decoration: none;
+}
+nav a:hover { color: var(--burgundy); }
+
+/* Hero */
+.hero { text-align: center; padding: 6rem 5vw 4rem; }
+.overrubrik, .etikett {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--dampad);
+}
+.hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); color: var(--marin); margin: 0.5rem 0; }
+.hero-text { color: var(--dampad); margin-bottom: 3rem; }
+.hero img { margin: 0 auto; width: min(1100px, 100%); }
+.bildnot { font-size: 0.75rem; color: var(--dampad); margin-top: 1rem; }
+
+/* Beskurna bilder ur renderingen (övre/undre skon) */
+.beskuren { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.topp-halva { object-position: center top; }
+.botten-halva { object-position: center bottom; }
+
+/* Produkt */
+.produkt {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center;
+  padding: 5rem 5vw; border-top: 1px solid var(--linje);
+}
+.produkt-bild { background: #fff; padding: 2rem; }
+.produkt-info h2 { font-size: 2.25rem; color: var(--marin); }
+.pris { margin: 0.25rem 0 1.5rem; color: var(--dampad); }
+.produkt-info > p { max-width: 34rem; }
+.produkt-info .etikett { margin: 2rem 0 0.75rem; display: block; }
+
+.storlekar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.storlekar button {
+  width: 3.25rem; height: 3.25rem; background: transparent; cursor: pointer;
+  border: 1px solid var(--linje); font: inherit; color: var(--text);
+}
+.storlekar button:hover { border-color: var(--marin); }
+.storlekar button.vald { background: var(--marin); color: #fff; border-color: var(--marin); }
+
+.intresse .rad { display: flex; gap: 0.5rem; }
+.intresse input {
+  flex: 1; padding: 0.9rem 1rem; font: inherit;
+  border: 1px solid var(--linje); background: #fff;
+}
+.intresse button {
+  padding: 0 1.5rem; font: inherit; font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.12em; background: var(--marin); color: #fff; border: 0; cursor: pointer;
+}
+.intresse button:hover { background: var(--burgundy); }
+.liten { font-size: 0.8rem; color: var(--dampad); margin-top: 0.75rem; }
+
+/* Detaljer */
+.detaljer { padding: 5rem 5vw; background: var(--kram); }
+.detaljer h2, .om h2 { font-size: 2rem; color: var(--marin); margin-bottom: 2rem; }
+.detaljer img { max-width: 1000px; margin: 0 auto 3rem; mix-blend-mode: multiply; }
+.detaljer dl {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  border-top: 1px solid rgba(0,0,0,0.12); padding-top: 2rem;
+}
+.detaljer dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem; }
+.detaljer dd { color: var(--dampad); font-size: 0.95rem; }
+
+/* Om */
+.om { padding: 6rem 5vw; max-width: 46rem; margin: 0 auto; text-align: center; }
+.om p { font-family: var(--serif); font-size: 1.3rem; line-height: 1.7; }
+
+/* Sidfot */
+.fot { background: var(--marin); color: var(--kram); padding: 4rem 5vw; text-align: center; }
+.fot .logo { color: var(--kram); margin-bottom: 1rem; }
+.fot .liten { color: rgba(239, 231, 216, 0.65); }
+
+/* Mobil */
+@media (max-width: 800px) {
+  nav a { margin-left: 1rem; }
+  .produkt { grid-template-columns: 1fr; gap: 2rem; }
+  .detaljer dl { grid-template-columns: 1fr 1fr; }
+  .intresse .rad { flex-direction: column; }
+  .intresse button { padding: 0.9rem; }
+}

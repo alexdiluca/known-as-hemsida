@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Known as</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topp">
+    <a href="#" class="logo">Known as</a>
+    <nav>
+      <a href="#produkt">Skon</a>
+      <a href="#detaljer">Detaljer</a>
+      <a href="#om">Om</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="overrubrik">Första modellen</p>
+      <h1 data-falt="namn"></h1>
+      <p class="hero-text" data-falt="undertitel"></p>
+      <img src="bilder/sko-render-01.png" alt="Skon sedd från båda sidor">
+      <p class="bildnot">Illustration. Den färdiga produkten kan skilja sig.</p>
+    </section>
+
+    <section id="produkt" class="produkt">
+      <div class="produkt-bild">
+        <img src="bilder/sko-render-01.png" alt="Skon sedd från utsidan" class="beskuren topp-halva">
+      </div>
+      <div class="produkt-info">
+        <h2 data-falt="namn"></h2>
+        <p class="pris" data-falt="pris"></p>
+        <p data-falt="beskrivning"></p>
+
+        <p class="etikett">Storlek (EU)</p>
+        <div class="storlekar" id="storlekar"></div>
+
+        <form id="intresse" class="intresse">
+          <label for="epost" class="etikett">Anmäl intresse</label>
+          <div class="rad">
+            <input type="email" id="epost" placeholder="Din e-postadress" required>
+            <button type="submit">Meddela mig</button>
+          </div>
+          <p class="liten" id="intresse-svar">Vi hör av oss när skon går att beställa.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="detaljer" class="detaljer">
+      <h2>Detaljer</h2>
+      <img src="bilder/sko-render-01.png" alt="Skon sedd från insidan" class="beskuren botten-halva">
+      <dl id="detaljlista"></dl>
+    </section>
+
+    <section id="om" class="om">
+      <h2>Om Known as</h2>
+      <p>Known as är ett nytt skomärke. Vi börjar med en modell, i liten upplaga, och lägger tiden på att göra den rätt.</p>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="fot">
+    <p class="logo">Known as</p>
+    <p class="liten">Kontaktuppgifter kommer.</p>
+    <p class="liten">Köpvillkor, leverans och returer publiceras inför lansering.</p>
+  </footer>
+
+  <script src="js/produkt.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
