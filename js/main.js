@@ -1,4 +1,4 @@
-// Fyller sidan med data från produkt.js.
+// Fyller köpsidan (kop.html) med data från produkt.js.
 
 const prisText = PRODUKT.pris
   ? `${PRODUKT.pris.toLocaleString("sv-SE")} ${PRODUKT.valuta}`
@@ -34,11 +34,18 @@ PRODUKT.detaljer.forEach(({ rubrik, text }) => {
   lista.insertAdjacentHTML("beforeend", `<div><dt>${rubrik}</dt><dd>${text}</dd></div>`);
 });
 
-// Köpknappen – utan köplänk visas den bara som förhandsversion och gör ingenting.
-const kop = document.getElementById("kop");
-if (PRODUKT.kopLank) {
-  kop.href = PRODUKT.kopLank;
-} else {
-  kop.title = "Förhandsversion – köplänk saknas ännu";
-  kop.addEventListener("click", (e) => e.preventDefault());
-}
+// Till kassan – kräver vald storlek. Utan köplänk är knappen bara en förhandsversion.
+const kassa = document.getElementById("kassa");
+const kassaNot = document.getElementById("kassa-not");
+kassa.addEventListener("click", (e) => {
+  const vald = storlekar.querySelector(".vald");
+  if (!vald) {
+    e.preventDefault();
+    kassaNot.textContent = "Välj en storlek först.";
+  } else if (!PRODUKT.kopLank) {
+    e.preventDefault();
+    kassaNot.textContent = "Förhandsversion – kassan är inte kopplad ännu.";
+  } else {
+    kassa.href = `${PRODUKT.kopLank}${PRODUKT.kopLank.includes("?") ? "&" : "?"}storlek=${vald.textContent}`;
+  }
+});

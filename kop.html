@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Köp – Known as</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="sida-kop">
+
+  <header class="sidhuvud">
+    <nav class="meny meny-statisk" aria-label="Huvudmeny">
+      <div class="meny-grupp"><a href="index.html#om">Om oss</a></div>
+      <a href="index.html" class="logo">Known as</a>
+      <div class="meny-grupp"><a href="index.html#kontakt">Kontakt</a></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="kopsida">
+      <figure class="kopsida-bild">
+        <img src="bilder/sko-frilagd.png" alt="Skon sedd från båda sidor">
+        <figcaption class="liten">Illustration. Den färdiga produkten kan skilja sig.</figcaption>
+      </figure>
+
+      <div class="produkt-info">
+        <h1 data-falt="namn"></h1>
+        <p class="pris" data-falt="pris"></p>
+        <p data-falt="beskrivning"></p>
+
+        <p class="etikett">Storlek (EU)</p>
+        <div class="storlekar" id="storlekar"></div>
+
+        <!-- Leder till kassan när PRODUKT.kopLank är ifylld i js/produkt.js -->
+        <a class="knapp" id="kassa" href="#">Till kassan</a>
+        <p class="liten" id="kassa-not"></p>
+      </div>
+    </section>
+
+    <section id="detaljer" class="detaljer">
+      <h2>Detaljer</h2>
+      <dl id="detaljlista"></dl>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="fot">
+    <p class="logo">Known as</p>
+    <p class="liten">Kontaktuppgifter kommer.</p>
+    <p class="liten">Köpvillkor, leverans och returer publiceras inför lansering.</p>
+  </footer>
+
+  <script src="js/produkt.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

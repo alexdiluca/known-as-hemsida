@@ -126,14 +126,27 @@ h1, h2, .logo {
   font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--dampad);
 }
 
-/* Produkt */
-.produkt {
-  display: flex; justify-content: center; text-align: center;
-  padding: 6rem 5vw; border-top: 1px solid var(--linje);
+/* Köpsidan (kop.html) */
+.sidhuvud { border-bottom: 1px solid var(--linje); }
+.meny-statisk { position: static; }
+.meny-statisk .logo { color: var(--bläckblå); font-size: 1.25rem; }
+.meny-statisk .logo:hover { text-decoration: none; }
+.kopsida {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center;
+  max-width: 76rem; margin: 0 auto; padding: 4rem 5vw 6rem;
 }
+.kopsida-bild img { width: 100%; filter: drop-shadow(0 20px 24px rgb(21 31 48 / 0.12)); }
+.kopsida-bild figcaption { text-align: center; font-size: 0.7rem; }
 .produkt-info { max-width: 34rem; }
-.produkt-info .storlekar { justify-content: center; }
-.produkt-info h2 { font-size: 2.25rem; color: var(--bläckblå); }
+.produkt-info h1 { font-size: 2.5rem; line-height: 1.2; color: var(--bläckblå); }
+.knapp {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 2.25rem; margin-top: 2.5rem;
+  background: var(--bordeaux); color: var(--benvit); text-decoration: none;
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em;
+  transition: background-color 0.2s;
+}
+.knapp:hover, .knapp:focus-visible { background: color-mix(in srgb, var(--bordeaux) 82%, var(--bläckblå)); }
 .pris { margin: 0.25rem 0 1.5rem; color: var(--dampad); }
 .produkt-info > p { max-width: 34rem; }
 .produkt-info .etikett { margin: 2rem 0 0.75rem; display: block; }
@@ -172,6 +185,9 @@ h1, h2, .logo {
   .ordmarke { font-size: 15vw; }
   .sko img { width: 92vw; }
   .detaljer dl { grid-template-columns: 1fr 1fr; }
+  .kopsida { grid-template-columns: 1fr; gap: 2rem; padding-top: 2rem; }
+  .knapp { display: flex; width: 100%; }
+  .meny-statisk .meny-grupp { gap: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .meny, .kop, .kop.synlig { transition-duration: 0.01s; }
