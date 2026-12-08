@@ -12,29 +12,19 @@
 </head>
 <body>
 
-  <header class="topp">
-    <a href="#" class="logo">Known as</a>
-    <nav>
-      <a href="#produkt">Skon</a>
-      <a href="#detaljer">Detaljer</a>
-      <a href="#om">Om</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-  </header>
-
   <main>
-    <section class="hero">
-      <p class="overrubrik">Första modellen</p>
-      <h1 data-falt="namn"></h1>
-      <p class="hero-text" data-falt="undertitel"></p>
-      <img src="bilder/sko-render-01.png" alt="Skon sedd från båda sidor">
-      <p class="bildnot">Illustration. Den färdiga produkten kan skilja sig.</p>
+    <!-- Scen: ordmärket börjar litet överst och glider bakom skorna vid scroll -->
+    <section class="scen" id="scen">
+      <div class="scen-ram">
+        <h1 class="ordmarke" id="ordmarke">Known as</h1>
+        <figure class="sko">
+          <img src="bilder/sko-frilagd.png" alt="Skon sedd från båda sidor" id="sko">
+        </figure>
+        <p class="bildnot">Illustration. Den färdiga produkten kan skilja sig.</p>
+      </div>
     </section>
 
     <section id="produkt" class="produkt">
-      <div class="produkt-bild">
-        <img src="bilder/sko-render-01.png" alt="Skon sedd från utsidan" class="beskuren topp-halva">
-      </div>
       <div class="produkt-info">
         <h2 data-falt="namn"></h2>
         <p class="pris" data-falt="pris"></p>
@@ -56,7 +46,6 @@
 
     <section id="detaljer" class="detaljer">
       <h2>Detaljer</h2>
-      <img src="bilder/sko-render-01.png" alt="Skon sedd från insidan" class="beskuren botten-halva">
       <dl id="detaljlista"></dl>
     </section>
 
@@ -74,5 +63,6 @@
 
   <script src="js/produkt.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/scen.js"></script>
 </body>
 </html>

@@ -38,46 +38,68 @@ h1, h2, .logo {
   letter-spacing: 0.01em;
 }
 
-/* Sidhuvud */
-.topp {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 1.25rem 5vw;
-  background: color-mix(in srgb, var(--benvit) 92%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--linje);
-}
 .logo {
   font-size: 1.35rem; color: var(--bläckblå); text-decoration: none;
   text-transform: uppercase; letter-spacing: 0.14em;
 }
-nav a {
-  margin-left: 2rem; font-size: 0.8rem; text-transform: uppercase;
-  letter-spacing: 0.12em; color: var(--text); text-decoration: none;
-}
-nav a:hover { color: var(--bordeaux); }
 
-/* Hero */
-.hero { text-align: center; padding: 6rem 5vw 4rem; }
+/* Scen: skorna svävar framför en vägg med ordmärket.
+   Ordmärket styrs av js/scen.js (--p: 0 = litet överst, 1 = stort bakom skorna). */
+.scen { height: 150vh; }
+.scen-ram {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: grid; place-items: center;
+  /* svagt ljus mot väggen för djup */
+  background: radial-gradient(ellipse at 50% 45%,
+    color-mix(in srgb, #fff 35%, var(--benvit)) 0%, var(--benvit) 60%,
+    color-mix(in srgb, var(--bläckblå) 5%, var(--benvit)) 100%);
+}
+.ordmarke {
+  --p: 0;
+  position: absolute; top: 50%; left: 50%; z-index: 1;
+  margin: 0; white-space: nowrap; line-height: 1;
+  font-size: clamp(4rem, 12.5vw, 16rem);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding-left: 0.1em; /* balanserar spärrningen så texten blir optiskt centrerad */
+  color: var(--bläckblå);
+  /* intryckt i väggen när den ligger bakom skorna */
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / calc(0.8 * var(--p))),
+    0 -1px 0 rgb(21 31 48 / calc(0.06 * var(--p)));
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  pointer-events: none;
+}
+.sko { position: relative; z-index: 2; margin: 0; }
+.sko img {
+  width: min(78vw, calc(70vh * 1.262), 860px);
+  filter: drop-shadow(0 28px 32px rgb(21 31 48 / 0.16)) drop-shadow(0 6px 8px rgb(21 31 48 / 0.08));
+  animation: sväva 7s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes sväva {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+.bildnot {
+  position: absolute; bottom: 1.5rem; left: 0; right: 0; z-index: 3;
+  font-size: 0.7rem; color: var(--dampad); text-align: center; letter-spacing: 0.04em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sko img { animation: none; }
+}
+
 .overrubrik, .etikett {
   font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--dampad);
 }
-.hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); color: var(--bläckblå); margin: 0.5rem 0; }
-.hero-text { color: var(--dampad); margin-bottom: 3rem; }
-.hero img { margin: 0 auto; width: min(1100px, 100%); }
-.bildnot { font-size: 0.75rem; color: var(--dampad); margin-top: 1rem; }
-
-/* Beskurna bilder ur renderingen (övre/undre skon) */
-.beskuren { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
-.topp-halva { object-position: center top; }
-.botten-halva { object-position: center bottom; }
 
 /* Produkt */
 .produkt {
-  display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center;
-  padding: 5rem 5vw; border-top: 1px solid var(--linje);
+  display: flex; justify-content: center; text-align: center;
+  padding: 6rem 5vw; border-top: 1px solid var(--linje);
 }
-.produkt-bild { background: #fff; padding: 2rem; }
+.produkt-info { max-width: 34rem; }
+.produkt-info .storlekar, .produkt-info .rad { justify-content: center; }
 .produkt-info h2 { font-size: 2.25rem; color: var(--bläckblå); }
 .pris { margin: 0.25rem 0 1.5rem; color: var(--dampad); }
 .produkt-info > p { max-width: 34rem; }
@@ -106,7 +128,6 @@ nav a:hover { color: var(--bordeaux); }
 /* Detaljer */
 .detaljer { padding: 5rem 5vw; background: var(--benvit); }
 .detaljer h2, .om h2 { font-size: 2rem; color: var(--bläckblå); margin-bottom: 2rem; }
-.detaljer img { max-width: 1000px; margin: 0 auto 3rem; mix-blend-mode: multiply; }
 .detaljer dl {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
   border-top: 1px solid var(--linje); padding-top: 2rem;
@@ -125,8 +146,8 @@ nav a:hover { color: var(--bordeaux); }
 
 /* Mobil */
 @media (max-width: 800px) {
-  nav a { margin-left: 1rem; }
-  .produkt { grid-template-columns: 1fr; gap: 2rem; }
+  .ordmarke { font-size: 15vw; }
+  .sko img { width: 92vw; }
   .detaljer dl { grid-template-columns: 1fr 1fr; }
   .intresse .rad { flex-direction: column; }
   .intresse button { padding: 0.9rem; }
