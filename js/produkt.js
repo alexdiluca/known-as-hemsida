@@ -9,7 +9,6 @@ const PRODUKT = {
   upplaga: null,                 // t.ex. 99 – ej fastställt
   storlekar: [39, 40, 41, 42, 43, 44, 45, 46], // preliminärt
   status: "kommer-snart",        // "kommer-snart" eller "till-salu"
-  kopLank: null,                 // kassans adress för "Till kassan" på kop.html – saknas ännu (null = förhandsversion)
   beskrivning:
     "En lågsko i djupblå mocka med burgundy panel, kontraststickning och krämvit sula. Byggd för att bäras länge och åldras väl.",
   detaljer: [

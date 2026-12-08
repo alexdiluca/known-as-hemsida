@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Köp – Known as</title>
+  <title>Ställ dig i kön – Known as</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,12 +32,21 @@
         <p class="pris" data-falt="pris"></p>
         <p data-falt="beskrivning"></p>
 
-        <p class="etikett">Storlek (EU)</p>
-        <div class="storlekar" id="storlekar"></div>
+        <!-- Anmälan till kön. Sparas inte ännu – kopplas till en e-posttjänst senare (js/main.js). -->
+        <form class="ko" id="ko" novalidate>
+          <h2 class="ko-rubrik">Ställ dig i kön</h2>
+          <p>Lämna din e-postadress så hör vi av oss när skon släpps.</p>
 
-        <!-- Leder till kassan när PRODUKT.kopLank är ifylld i js/produkt.js -->
-        <a class="knapp" id="kassa" href="#">Till kassan</a>
-        <p class="liten" id="kassa-not"></p>
+          <label for="epost" class="etikett">E-post</label>
+          <input type="email" id="epost" name="epost" autocomplete="email" placeholder="namn@exempel.se" required>
+
+          <p class="etikett">Önskad storlek (EU), valfritt</p>
+          <div class="storlekar" id="storlekar"></div>
+
+          <button type="submit" class="knapp">Ställ mig i kön</button>
+          <p class="liten" id="ko-svar" role="status"></p>
+          <p class="liten">Vi använder din e-postadress bara för att meddela dig om släppet.</p>
+        </form>
       </div>
     </section>
 

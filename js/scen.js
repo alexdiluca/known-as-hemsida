@@ -40,7 +40,7 @@
     placeraKöp(stor);
   };
 
-  // Köpknappen: på dator under ordmärket och till höger om skon.
+  // Köknappen: på dator under ordmärket och till höger om skon.
   // Får den inte plats där (mobil): centrerad under skon, ovanför bildnoten.
   const placeraKöp = (stor) => {
     if (!kop || !figur) return;
@@ -86,7 +86,7 @@
 
     sko.style.transform = `translateY(${-efter * 0.12}px)`; // … skon lite snabbare
 
-    // Köpknappen följer väggen och visas när ordmärket har landat.
+    // Köknappen följer väggen och visas när ordmärket har landat.
     if (kop) {
       kop.style.transform = `translateY(${drift}px)`;
       kop.classList.toggle("synlig", p > 0.98);

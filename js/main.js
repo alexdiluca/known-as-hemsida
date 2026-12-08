@@ -1,4 +1,4 @@
-// Fyller köpsidan (kop.html) med data från produkt.js.
+// Fyller kösidan (ko.html) med data från produkt.js.
 
 const prisText = PRODUKT.pris
   ? `${PRODUKT.pris.toLocaleString("sv-SE")} ${PRODUKT.valuta}`
@@ -34,18 +34,19 @@ PRODUKT.detaljer.forEach(({ rubrik, text }) => {
   lista.insertAdjacentHTML("beforeend", `<div><dt>${rubrik}</dt><dd>${text}</dd></div>`);
 });
 
-// Till kassan – kräver vald storlek. Utan köplänk är knappen bara en förhandsversion.
-const kassa = document.getElementById("kassa");
-const kassaNot = document.getElementById("kassa-not");
-kassa.addEventListener("click", (e) => {
-  const vald = storlekar.querySelector(".vald");
-  if (!vald) {
-    e.preventDefault();
-    kassaNot.textContent = "Välj en storlek först.";
-  } else if (!PRODUKT.kopLank) {
-    e.preventDefault();
-    kassaNot.textContent = "Förhandsversion – kassan är inte kopplad ännu.";
-  } else {
-    kassa.href = `${PRODUKT.kopLank}${PRODUKT.kopLank.includes("?") ? "&" : "?"}storlek=${vald.textContent}`;
+// Kön – anmälan sparas inte ännu, kopplas till en e-posttjänst senare.
+// Då skickas { epost, storlek } dit i stället för att bara visa ett tack.
+const ko = document.getElementById("ko");
+const koSvar = document.getElementById("ko-svar");
+ko.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const epost = ko.epost;
+  if (!epost.checkValidity()) {
+    koSvar.textContent = "Fyll i en giltig e-postadress.";
+    epost.focus();
+    return;
   }
+  koSvar.textContent = "Tack, du står i kön. (Förhandsversion – anmälan sparas inte ännu.)";
+  ko.reset();
+  storlekar.querySelectorAll(".vald").forEach((b) => b.classList.remove("vald"));
 });

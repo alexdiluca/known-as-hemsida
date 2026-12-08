@@ -60,7 +60,7 @@ h1, h2, .logo {
 }
 .meny a:hover, .meny a:focus-visible { text-decoration: underline; text-underline-offset: 0.4em; }
 
-/* Köpknappen i scenen. Placeras av js/scen.js och visas när ordmärket ligger på väggen. */
+/* Köknappen i scenen. Placeras av js/scen.js och visas när ordmärket ligger på väggen. */
 .kop {
   position: absolute; top: 0; left: 0; z-index: 3;
   display: inline-flex; align-items: center; justify-content: center;
@@ -126,7 +126,7 @@ h1, h2, .logo {
   font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--dampad);
 }
 
-/* Köpsidan (kop.html) */
+/* Kösidan (ko.html) */
 .sidhuvud { border-bottom: 1px solid var(--linje); }
 .meny-statisk { position: static; }
 .meny-statisk .logo { color: var(--bläckblå); font-size: 1.25rem; }
@@ -139,6 +139,15 @@ h1, h2, .logo {
 .kopsida-bild figcaption { text-align: center; font-size: 0.7rem; }
 .produkt-info { max-width: 34rem; }
 .produkt-info h1 { font-size: 2.5rem; line-height: 1.2; color: var(--bläckblå); }
+.ko { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--linje); }
+.ko-rubrik { font-size: 1.5rem; color: var(--bläckblå); margin-bottom: 0.5rem; }
+.ko input[type="email"] {
+  width: 100%; min-height: 48px; padding: 0 1rem;
+  font: inherit; color: var(--text); background: transparent;
+  border: 1px solid color-mix(in srgb, var(--bläckblå) 30%, var(--benvit));
+}
+.ko input[type="email"]:focus { outline: none; border-color: var(--bläckblå); }
+.knapp { border: 0; cursor: pointer; font-family: inherit; }
 .knapp {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 2.25rem; margin-top: 2.5rem;
