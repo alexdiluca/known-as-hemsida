@@ -2,7 +2,8 @@
 // När man scrollar en liten bit glider det ner, växer och lägger sig
 // ljust bakom skorna – som bokstäver på en vägg bakom en svävande sko.
 // Samtidigt döljs menyn, och köpknappen visas när ordmärket ligger på väggen.
-// Scrollar man upp kommer menyn tillbaka; högst upp återgår ordmärket till sin plats.
+// Scrollar man upp kommer menyn tillbaka. Ordmärket, köknappen och Outlaw ligger
+// kvar efter första gången (de ska bara visas en gång); överst syns i stället en rubrik.
 
 // Startsidan börjar alltid högst upp (med ordmärket som rubrik), även vid
 // omladdning eller när man går tillbaka från kösidan – webbläsaren ska inte
@@ -124,10 +125,16 @@ if (!location.hash) window.scrollTo(0, 0);
   suddaSkrift();
 
   let föregåendeY = window.scrollY;
+  // När ordmärket har landat en gång stannar allt kvar: ordmärket på väggen,
+  // köknappen och Outlaw på sulan. Scrollar man upp visas i stället rubriken överst.
+  let landat = false;
+  const rubrik = document.getElementById("rubrik");
 
   const rita = () => {
     const y = window.scrollY;
-    const p = mjuk(Math.min(1, Math.max(0, y / mått.sträcka)));
+    let p = mjuk(Math.min(1, Math.max(0, y / mått.sträcka)));
+    if (p > 0.95 && !landat) { landat = true; börjaSkriva(); }
+    if (landat) p = 1;
 
     // Litet läge: mitt på bredden, nära överkanten. Stort läge: strax över mitten, bakom skon.
     const toppY = -mått.vh / 2 + TOPP_PX + LITEN_PX / 2;
@@ -146,14 +153,14 @@ if (!location.hash) window.scrollTo(0, 0);
     // Köknappen följer väggen och visas när ordmärket har landat.
     if (kop) {
       kop.style.transform = `translateY(${drift}px)`;
-      kop.classList.toggle("synlig", p > 0.98);
+      kop.classList.toggle("synlig", landat);
     }
 
-    // Skriften: börjar direkt när ordmärket landar. Tillbaka högst upp suddas den,
-    // så att den skrivs igen nästa gång.
-    if (p > 0.95 && skrift === "tom") börjaSkriva();
-    else if (p < 0.3 && skrift === "väntar") suddaSkrift();
-    else if (p < 0.02 && skrift !== "tom") suddaSkrift();
+    // Rubriken överst: syns bara efter landningen, när man är nära toppen.
+    if (rubrik) {
+      const synlig = landat ? 1 - Math.min(1, y / (mått.sträcka * 0.6)) : 0;
+      rubrik.style.opacity = synlig.toFixed(3);
+    }
 
     // Menyn: bort när man scrollar ner, tillbaka när man scrollar upp eller är högst upp.
     if (meny) {

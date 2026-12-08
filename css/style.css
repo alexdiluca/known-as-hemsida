@@ -109,6 +109,12 @@ h1, h2, .logo {
   will-change: transform;
   pointer-events: none;
 }
+/* Rubriken överst efter första scrollen: samma plats och storlek som ordmärkets lilla läge */
+.rubrik {
+  position: absolute; top: 32px; left: 50%; z-index: 1;
+  transform: translateX(-50%); white-space: nowrap;
+  opacity: 0; pointer-events: none;
+}
 .sko { position: relative; z-index: 2; margin: 0; }
 .sko-bild {
   position: relative;
