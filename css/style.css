@@ -106,7 +106,7 @@ h1, h2, .logo {
 .sko { position: relative; z-index: 2; margin: 0; }
 .sko-bild {
   position: relative;
-  width: min(80vw, calc(58vh * 2.227), 920px); /* bildens proportioner: 953 × 428 */
+  width: min(66vw, calc(48vh * 2.227), 780px); /* bildens proportioner: 953 × 428 */
   filter: drop-shadow(0 28px 32px rgb(21 31 48 / 0.16)) drop-shadow(0 6px 8px rgb(21 31 48 / 0.08));
   animation: sväva 7s ease-in-out infinite;
   will-change: transform;

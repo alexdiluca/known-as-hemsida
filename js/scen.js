@@ -26,6 +26,7 @@
   const LITEN_PX = 20;    // ordmärkets storlek överst
   const TOPP_PX = 32;     // avstånd från överkant (menyn ligger på samma höjd)
   const LUFT = 24;        // avstånd mellan ordmärke/sko och köpknapp
+  const VÄGG_UPP = 0.12;  // ordmärket på väggen ligger så här mycket (andel av skärmhöjden) över mitten
   const mix = (a, b, t) => a + (b - a) * t;
   const mjuk = (t) => t * t * (3 - 2 * t);
 
@@ -35,6 +36,7 @@
     mått = {
       vh: window.innerHeight,
       skala: LITEN_PX / stor,
+      väggY: -window.innerHeight * VÄGG_UPP,
       // sträcka för övergången: "pyttelite" scroll
       sträcka: Math.min(220, window.innerHeight * 0.25),
     };
@@ -52,7 +54,7 @@
     const kh = kop.offsetHeight;
     const skoHöger = figur.offsetLeft + figur.offsetWidth;
     const skoBotten = figur.offsetTop + figur.offsetHeight;
-    const ordBotten = höjd / 2 + stor / 2;
+    const ordBotten = höjd / 2 - höjd * VÄGG_UPP + stor / 2;
     const plats = bredd - skoHöger;
 
     let x, y;
@@ -121,11 +123,11 @@
     const y = window.scrollY;
     const p = mjuk(Math.min(1, Math.max(0, y / mått.sträcka)));
 
-    // Litet läge: mitt på bredden, nära överkanten. Stort läge: mitt i scenen.
+    // Litet läge: mitt på bredden, nära överkanten. Stort läge: strax över mitten, bakom skon.
     const toppY = -mått.vh / 2 + TOPP_PX + LITEN_PX / 2;
     const efter = Math.max(0, y - mått.sträcka); // fortsatt scroll efter övergången
     const drift = -efter * 0.04;                 // väggen rör sig långsamt …
-    const ty = mix(toppY, 0, p) + drift;
+    const ty = mix(toppY, mått.väggY, p) + drift;
     const s = mix(mått.skala, 1, p);
 
     ordmarke.style.setProperty("--p", p.toFixed(3));
