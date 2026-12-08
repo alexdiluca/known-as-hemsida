@@ -34,10 +34,11 @@ PRODUKT.detaljer.forEach(({ rubrik, text }) => {
   lista.insertAdjacentHTML("beforeend", `<div><dt>${rubrik}</dt><dd>${text}</dd></div>`);
 });
 
-// Intresseanmälan – sparas inte ännu, kopplas till en tjänst senare.
-document.getElementById("intresse").addEventListener("submit", (e) => {
-  e.preventDefault();
-  document.getElementById("intresse-svar").textContent =
-    "Tack. (Testläge – anmälan sparas inte ännu.)";
-  e.target.reset();
-});
+// Köpknappen – utan köplänk visas den bara som förhandsversion och gör ingenting.
+const kop = document.getElementById("kop");
+if (PRODUKT.kopLank) {
+  kop.href = PRODUKT.kopLank;
+} else {
+  kop.title = "Förhandsversion – köplänk saknas ännu";
+  kop.addEventListener("click", (e) => e.preventDefault());
+}

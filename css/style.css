@@ -43,6 +43,39 @@ h1, h2, .logo {
   text-transform: uppercase; letter-spacing: 0.14em;
 }
 
+/* Meny: länkar på samma höjd som det lilla ordmärket överst.
+   js/scen.js sätter .dold (scroll ner) och .fast (bakgrund när sidan är scrollad). */
+.meny {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  height: 84px; padding: 0 5vw;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: transform 0.35s ease, opacity 0.35s ease, background-color 0.35s ease;
+}
+.meny.fast { background: color-mix(in srgb, var(--benvit) 92%, transparent); }
+.meny.dold { transform: translateY(-100%); opacity: 0; }
+.meny-grupp { display: flex; gap: 2rem; }
+.meny a {
+  color: var(--bordeaux); text-decoration: none;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em;
+}
+.meny a:hover, .meny a:focus-visible { text-decoration: underline; text-underline-offset: 0.4em; }
+
+/* Köpknappen i scenen. Placeras av js/scen.js och visas när ordmärket ligger på väggen. */
+.kop {
+  position: absolute; top: 0; left: 0; z-index: 3;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 2.25rem;
+  background: var(--bordeaux); color: var(--benvit); text-decoration: none;
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em; white-space: nowrap;
+  opacity: 0; visibility: hidden; translate: 0 10px;
+  transition: opacity 0.45s ease, translate 0.45s ease, visibility 0s linear 0.45s, background-color 0.2s;
+}
+.kop.synlig {
+  opacity: 1; visibility: visible; translate: 0 0;
+  transition: opacity 0.45s ease, translate 0.45s ease, visibility 0s, background-color 0.2s;
+}
+.kop:hover, .kop:focus-visible { background: color-mix(in srgb, var(--bordeaux) 82%, var(--bläckblå)); }
+
 /* Scen: skorna svävar framför en vägg med ordmärket.
    Ordmärket styrs av js/scen.js (--p: 0 = litet överst, 1 = stort bakom skorna). */
 .scen { height: 150vh; }
@@ -99,7 +132,7 @@ h1, h2, .logo {
   padding: 6rem 5vw; border-top: 1px solid var(--linje);
 }
 .produkt-info { max-width: 34rem; }
-.produkt-info .storlekar, .produkt-info .rad { justify-content: center; }
+.produkt-info .storlekar { justify-content: center; }
 .produkt-info h2 { font-size: 2.25rem; color: var(--bläckblå); }
 .pris { margin: 0.25rem 0 1.5rem; color: var(--dampad); }
 .produkt-info > p { max-width: 34rem; }
@@ -113,16 +146,6 @@ h1, h2, .logo {
 .storlekar button:hover { border-color: var(--bläckblå); }
 .storlekar button.vald { background: var(--bläckblå); color: var(--benvit); border-color: var(--bläckblå); }
 
-.intresse .rad { display: flex; gap: 0.5rem; }
-.intresse input {
-  flex: 1; padding: 0.9rem 1rem; font: inherit; color: var(--text);
-  border: 1px solid var(--linje); background: var(--benvit);
-}
-.intresse button {
-  padding: 0 1.5rem; font: inherit; font-size: 0.8rem; text-transform: uppercase;
-  letter-spacing: 0.12em; background: var(--bläckblå); color: var(--benvit); border: 0; cursor: pointer;
-}
-.intresse button:hover { background: var(--bordeaux); }
 .liten { font-size: 0.8rem; color: var(--dampad); margin-top: 0.75rem; }
 
 /* Detaljer */
@@ -149,6 +172,7 @@ h1, h2, .logo {
   .ordmarke { font-size: 15vw; }
   .sko img { width: 92vw; }
   .detaljer dl { grid-template-columns: 1fr 1fr; }
-  .intresse .rad { flex-direction: column; }
-  .intresse button { padding: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meny, .kop, .kop.synlig { transition-duration: 0.01s; }
 }

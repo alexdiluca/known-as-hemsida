@@ -12,6 +12,12 @@
 </head>
 <body>
 
+  <!-- Meny: döljs när man scrollar ner, visas igen när man scrollar upp (js/scen.js) -->
+  <nav class="meny" id="meny" aria-label="Huvudmeny">
+    <div class="meny-grupp"><a href="#om">Om oss</a></div>
+    <div class="meny-grupp"><a href="#kontakt">Kontakt</a></div>
+  </nav>
+
   <main>
     <!-- Scen: ordmärket börjar litet överst och glider bakom skorna vid scroll -->
     <section class="scen" id="scen">
@@ -20,6 +26,8 @@
         <figure class="sko">
           <img src="bilder/sko-frilagd.png" alt="Skon sedd från båda sidor" id="sko">
         </figure>
+        <!-- Köpknappen visas när ordmärket har lagt sig på väggen. Länken sätts i js/produkt.js. -->
+        <a class="kop" id="kop" href="#">Köp nu</a>
         <p class="bildnot">Illustration. Den färdiga produkten kan skilja sig.</p>
       </div>
     </section>
@@ -32,15 +40,6 @@
 
         <p class="etikett">Storlek (EU)</p>
         <div class="storlekar" id="storlekar"></div>
-
-        <form id="intresse" class="intresse">
-          <label for="epost" class="etikett">Anmäl intresse</label>
-          <div class="rad">
-            <input type="email" id="epost" placeholder="Din e-postadress" required>
-            <button type="submit">Meddela mig</button>
-          </div>
-          <p class="liten" id="intresse-svar">Vi hör av oss när skon går att beställa.</p>
-        </form>
       </div>
     </section>
 
