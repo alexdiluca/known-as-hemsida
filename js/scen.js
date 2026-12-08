@@ -4,6 +4,12 @@
 // Samtidigt döljs menyn, och köpknappen visas när ordmärket ligger på väggen.
 // Scrollar man upp kommer menyn tillbaka; högst upp återgår ordmärket till sin plats.
 
+// Startsidan börjar alltid högst upp (med ordmärket som rubrik), även vid
+// omladdning eller när man går tillbaka från kösidan – webbläsaren ska inte
+// återställa en tidigare scrollposition.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (!location.hash) window.scrollTo(0, 0);
+
 (() => {
   const ordmarke = document.getElementById("ordmarke");
   const sko = document.getElementById("sko");          // skon + skriften, rör sig tillsammans
@@ -163,6 +169,10 @@
   rita();
   window.addEventListener("scroll", () => requestAnimationFrame(rita), { passive: true });
   window.addEventListener("resize", () => { mät(); rita(); });
+  // Tillbaka-knappen kan visa sidan ur webbläsarens minne: börja om högst upp.
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted && !location.hash) { window.scrollTo(0, 0); rita(); }
+  });
   document.fonts?.ready.then(() => { mät(); rita(); });
   skoBild.complete ? mät() : skoBild.addEventListener("load", () => { mät(); rita(); });
 })();

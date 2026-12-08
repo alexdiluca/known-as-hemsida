@@ -18,6 +18,10 @@
 
   /* Typsnitt */
   --serif: "Baskervville", Georgia, serif;
+
+  /* Ordmärket – samma teckning överallt (startsidans rubrik, kösidan, sidfoten) */
+  --ordmärke-spärr: 0.1em;  /* spärrning mellan bokstäverna */
+  --ordmärke-liten: 20px;   /* litet läge; samma som LITEN_PX i js/scen.js */
   --sans: -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -38,9 +42,11 @@ h1, h2, .logo {
   letter-spacing: 0.01em;
 }
 
-.logo {
-  font-size: 1.35rem; color: var(--bläckblå); text-decoration: none;
-  text-transform: uppercase; letter-spacing: 0.14em;
+/* .meny a.logo: så att menyns länkstil inte skriver över ordmärket */
+.logo, .meny a.logo {
+  font-size: var(--ordmärke-liten); line-height: 1; color: var(--bläckblå); text-decoration: none;
+  text-transform: uppercase; letter-spacing: var(--ordmärke-spärr);
+  padding-left: var(--ordmärke-spärr); /* samma optiska centrering som på startsidan */
 }
 
 /* Meny: länkar på samma höjd som det lilla ordmärket överst.
@@ -92,8 +98,8 @@ h1, h2, .logo {
   position: absolute; top: 50%; left: 50%; z-index: 1;
   margin: 0; white-space: nowrap; line-height: 1;
   font-size: clamp(4rem, 12.5vw, 16rem);
-  text-transform: uppercase; letter-spacing: 0.1em;
-  padding-left: 0.1em; /* balanserar spärrningen så texten blir optiskt centrerad */
+  text-transform: uppercase; letter-spacing: var(--ordmärke-spärr);
+  padding-left: var(--ordmärke-spärr); /* balanserar spärrningen så texten blir optiskt centrerad */
   color: var(--bläckblå);
   /* intryckt i väggen när den ligger bakom skorna */
   text-shadow:
@@ -137,16 +143,19 @@ h1, h2, .logo {
 
 /* Kösidan (ko.html) */
 .sidhuvud { border-bottom: 1px solid var(--linje); }
-.meny-statisk { position: static; }
-.meny-statisk .logo { color: var(--bläckblå); font-size: 1.25rem; }
+.meny-statisk { position: static; display: grid; grid-template-columns: 1fr auto 1fr; }
+.meny-statisk .meny-grupp:last-child { justify-self: end; } /* ordmärket exakt i mitten, som på startsidan */
+.meny-statisk .logo { color: var(--bläckblå); }
 .meny-statisk .logo:hover { text-decoration: none; }
 .kopsida {
-  display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center;
-  max-width: 76rem; margin: 0 auto; padding: 4rem 5vw 6rem;
+  display: grid; justify-items: center; gap: 3.5rem;
+  max-width: 76rem; margin: 0 auto; padding: 3rem 5vw 6rem;
 }
+/* Yttersidan överst, centrerad */
+.kopsida-bild { width: min(100%, 780px); margin: 0; }
 .kopsida-bild img { width: 100%; filter: drop-shadow(0 20px 24px rgb(21 31 48 / 0.12)); }
 .kopsida-bild figcaption { text-align: center; font-size: 0.7rem; }
-.produkt-info { max-width: 34rem; }
+.produkt-info { width: 100%; max-width: 34rem; }
 .produkt-info h1 { font-size: 2.5rem; line-height: 1.2; color: var(--bläckblå); }
 .ko { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--linje); }
 .ko-rubrik { font-size: 1.5rem; color: var(--bläckblå); margin-bottom: 0.5rem; }
@@ -203,7 +212,7 @@ h1, h2, .logo {
   .ordmarke { font-size: 15vw; }
   .sko-bild { width: 92vw; }
   .detaljer dl { grid-template-columns: 1fr 1fr; }
-  .kopsida { grid-template-columns: 1fr; gap: 2rem; padding-top: 2rem; }
+  .kopsida { gap: 2rem; padding-top: 2rem; }
   .knapp { display: flex; width: 100%; }
   .meny-statisk .meny-grupp { gap: 1rem; }
 }
